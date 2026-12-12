@@ -1,0 +1,9 @@
+.welcome-section { text-align:center; padding: 32px 12px 22px; }
+.welcome-icon { display:grid; place-items:center; width:60px; height:60px; margin:0 auto 14px; border-radius:17px; background:#E0EAFF; color:#2457C5; font-size:24px; font-weight:700; }
+.welcome-section h2 { font-size:1.8rem !important; color:#17243B; margin:0 0 8px; }
+.welcome-section p { color:#475569; font-size:15px; }
+.suggestion-card { background:#fff; border:1px solid #DCE3EE; border-radius:12px; padding:18px 20px; min-height:94px; margin-bottom:8px; }
+.suggestion-card h4 { color:#2457C5; font-size:15px; margin:0 0 7px; padding:0; }
+.suggestion-card p { color:#475569; font-size:14px; margin:0; }
+[data-testid="stChatMessage"] { background:#fff; border:1px solid #E0E6EF; border-radius:14px; padding:16px; }
+[data-testid="stChatInput"] { border-radius:12px; }

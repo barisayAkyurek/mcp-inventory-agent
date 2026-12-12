@@ -1,0 +1,12 @@
+[data-testid="stSidebar"] { border-right: 1px solid #30415A; }
+.sidebar-brand { display:flex; align-items:center; gap:12px; margin: 8px 0 22px; }
+.brand-icon { display:grid; place-items:center; width:44px; height:44px; background:#2457C5; border-radius:12px; font-size:20px; font-weight:700; color:white; flex-shrink:0; }
+.brand-title { font-size:21px; font-weight:700; color:#F8FAFC; }
+.brand-subtitle { font-size:12px; color:#B9C9DF; }
+.sidebar-label { font-size:11px; font-weight:700; letter-spacing:1.3px; color:#B9C9DF; margin: 6px 0; }
+.sidebar-item { color:#E2E8F0; font-size:13px; padding:5px 4px; }
+[data-testid="stSidebar"] [data-testid="stPageLink"] a { border-radius:9px; padding:10px 8px; }
+[data-testid="stSidebar"] [data-testid="stPageLink"] a[aria-current="page"] { background:#30496C; }
+[data-testid="stSidebar"] button:focus-visible, [data-testid="stSidebar"] a:focus-visible { outline-color:#A9C8FF; }
+.development-status { display:flex; align-items:center; gap:8px; color:#CBD5E1; font-size:12px; }
+.status-dot { width:8px; height:8px; border-radius:50%; background:#FBBF24; }
