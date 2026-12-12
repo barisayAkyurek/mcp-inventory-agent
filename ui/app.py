@@ -2,6 +2,7 @@ from pathlib import Path
 import streamlit as st
 
 from components.sidebar import render_sidebar
+from services.agent_service import create_agent_state
 
 
 # Sayfa ayarları
@@ -26,10 +27,13 @@ st.html(STYLES_DIR / "global.css")
 st.html(STYLES_DIR / "sidebar.css")
 
 
-# Sohbet geçmişi
+# Sohbet geçmişi ve Agent oturumu
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
+
+if "agent_state" not in st.session_state:
+    st.session_state.agent_state = create_agent_state()
 
 
 # Sayfa tanımlamaları

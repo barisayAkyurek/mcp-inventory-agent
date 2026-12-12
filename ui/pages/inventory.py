@@ -1,3 +1,4 @@
+from pathlib import Path
 import streamlit as st
 import pandas as pd
 
@@ -7,6 +8,8 @@ from services.inventory_service import (
 )
 
 
+st.html(Path(__file__).resolve().parent.parent / "styles" / "inventory.css")
+st.html('<div class="page-kicker">ÇALIŞMA ALANI / ENVANTER</div>')
 st.title("Stok ve Envanter")
 
 st.caption(
@@ -159,8 +162,11 @@ chart_df = df.set_index("name")[
 
 st.bar_chart(
     chart_df,
-    stack=False
+    stack=False,
+    color=["#2457C5", "#94A3B8"],
+    height=300
 )
+
 
 # Ürün detayları
 

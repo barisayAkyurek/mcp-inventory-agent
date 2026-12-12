@@ -1,6 +1,8 @@
 from pathlib import Path
 import streamlit as st
 
+from services.agent_service import get_agent_response
+from components.order_card import render_order_card
 
 # Sayfaya özel CSS
 
@@ -15,6 +17,7 @@ st.html(css_path)
 
 # Sayfa başlığı
 
+st.html('<div class="page-kicker">ÇALIŞMA ALANI / ASİSTAN</div>')
 st.title("Stok ve Sipariş Asistanı")
 
 st.caption(
@@ -30,7 +33,7 @@ if not st.session_state.messages:
 
     st.markdown("""
         <div class="welcome-section">
-            <div class="welcome-icon">📦</div>
+            <div class="welcome-icon" aria-hidden="true">IA</div>
             <h2>Size nasıl yardımcı olabilirim?</h2>
             <p>
                 Stok, ürün, tedarikçi ve sipariş
@@ -84,26 +87,62 @@ for message in st.session_state.messages:
         st.markdown(message["content"])
 
 
-# Mesaj giriş alanı
+# Ortak mesaj işleme fonksiyonu
 
-if prompt := st.chat_input(
-    "Stok veya sipariş hakkında bir şey sorun..."
-):
+def process_message(prompt):
 
     st.session_state.messages.append({
         "role": "user",
         "content": prompt
     })
 
-    # Geçici arayüz cevabı.
-    # Gerçek Agent entegrasyonu henüz yapılmadı.
+    with st.chat_message("user"):
+        st.markdown(prompt)
+
+    with st.chat_message("assistant"):
+
+        with st.spinner("Yanıt hazırlanıyor..."):
+
+            try:
+
+                response = get_agent_response(
+                    prompt,
+                    st.session_state.agent_state
+                )
+
+            except Exception:
+
+                response = (
+                    "İşlem sırasında beklenmeyen bir hata oluştu. "
+                    "Lütfen işlem durumunu kontrol edin."
+                )
+
+        st.markdown(response)
 
     st.session_state.messages.append({
         "role": "assistant",
-        "content": (
-            "AI Agent entegrasyonu henüz tamamlanmadı. "
-            "Şu anda arayüz geliştirme modundadır."
-        )
+        "content": response
     })
 
     st.rerun()
+
+
+# Bekleyen sipariş planı
+
+order_action = render_order_card(
+    st.session_state.agent_state
+)
+
+
+# Sipariş onay veya iptal işlemi
+
+if order_action:
+    process_message(order_action)
+
+
+# Mesaj giriş alanı
+
+if prompt := st.chat_input(
+    "Stok veya sipariş hakkında bir şey sorun..."
+):
+    process_message(prompt)

@@ -1,5 +1,6 @@
 import streamlit as st
 
+from services.agent_service import create_agent_state
 
 def render_sidebar(
     assistant_page,
@@ -11,11 +12,11 @@ def render_sidebar(
 
         st.markdown("""
             <div class="sidebar-brand">
-                <div class="brand-icon">📦</div>
+                <div class="brand-icon" aria-hidden="true">IA</div>
                 <div>
                     <div class="brand-title">Inventory AI</div>
                     <div class="brand-subtitle">
-                        MCP Inventory Agent
+                        Akıllı stok yönetimi
                     </div>
                 </div>
             </div>
@@ -27,6 +28,7 @@ def render_sidebar(
             type="primary"
         ):
             st.session_state.messages = []
+            st.session_state.agent_state = create_agent_state()
             st.switch_page(assistant_page)
 
         st.divider()

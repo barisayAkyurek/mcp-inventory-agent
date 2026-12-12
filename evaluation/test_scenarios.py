@@ -259,32 +259,40 @@ TEST_SCENARIOS = [
             "errors": ["Tedarikçi stoğu yetersiz."]
         }
     },
-    {
-        "id": "T18",
-        "category": "Sipariş Oluşturma",
-        "query": (
-            "TeknoMarket'ten 2 laptop siparişini "
-            "50000 TL bütçe ve en fazla 5 gün "
-            "teslimat koşuluyla onaylıyorum. "
-            "Siparişi oluştur."
-        ),
-        "expected_intent": "order_creation",
-        "expected_tool": "create_order",
-        "expected_parameters": {
-            "product_id": 1,
-            "supplier_id": 1,
-            "quantity": 2,
-            "budget": 50000,
-            "max_delivery_days": 5,
-            "confirmed": True
-        },
-        "expected_result": {
-            "status": "pending",
-            "total_price": 44000,
-            "quantity": 2
-        },
-        "requires_isolated_database": True
+{
+    "id": "T18",
+    "category": "Sipariş Oluşturma",
+    "query": (
+        "TeknoMarket'ten 2 laptop sipariş etmek "
+        "istiyorum. Toplam bütçem 50000 TL ve "
+        "maksimum teslimat sürem 5 gün."
+    ),
+    "follow_up": "ONAYLA",
+    "expected_intent": "order_creation",
+    "expected_tool": "create_order",
+    "expected_plan_parameters": {
+        "product_id": 1,
+        "supplier_id": 1,
+        "quantity": 2,
+        "budget": 50000,
+        "max_delivery_days": 5
     },
+    "expected_parameters": {
+        "product_id": 1,
+        "supplier_id": 1,
+        "quantity": 2,
+        "budget": 44000,
+        "max_delivery_days": 3,
+        "confirmed": True
+    },
+    "expected_result": {
+        "status": "pending",
+        "total_price": 44000,
+        "quantity": 2
+    },
+    "requires_isolated_database": True
+},
+
     {
         "id": "T19",
         "category": "Sipariş Güvenliği",

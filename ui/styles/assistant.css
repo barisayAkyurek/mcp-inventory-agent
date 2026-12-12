@@ -1,67 +1,9 @@
-/* Karşılama ekranı */
-
-.welcome-section {
-    text-align: center;
-    padding: 40px 10px 25px;
-}
-
-.welcome-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 65px;
-    height: 65px;
-    margin: 0 auto 20px;
-    border-radius: 18px;
-    background-color: #DBEAFE;
-    font-size: 32px;
-}
-
-.welcome-section h2 {
-    color: #0F172A;
-    font-size: 30px;
-    margin-bottom: 12px;
-}
-
-.welcome-section p {
-    color: #64748B;
-    font-size: 15px;
-}
-
-/* Örnek sorgu kartları */
-
-.suggestion-card {
-    background-color: #FFFFFF;
-    border: 1px solid #DCE3EC;
-    border-radius: 12px;
-    padding: 18px 20px;
-    margin-bottom: 14px;
-    min-height: 100px;
-}
-
-.suggestion-card h4 {
-    color: #1E293B;
-    font-size: 16px;
-    margin: 0 0 8px;
-    padding: 0;
-}
-
-.suggestion-card p {
-    color: #64748B;
-    font-size: 14px;
-    margin: 0;
-}
-
-/* Sohbet mesajları */
-
-[data-testid="stChatMessage"] {
-    border-radius: 12px;
-    padding: 16px;
-    margin-bottom: 12px;
-}
-
-/* Mesaj giriş alanı */
-
-[data-testid="stChatInput"] {
-    border-radius: 12px;
-}
+.welcome-section { text-align:center; padding: 32px 12px 22px; }
+.welcome-icon { display:grid; place-items:center; width:60px; height:60px; margin:0 auto 14px; border-radius:17px; background:#E0EAFF; color:#2457C5; font-size:24px; font-weight:700; }
+.welcome-section h2 { font-size:1.8rem !important; color:#17243B; margin:0 0 8px; }
+.welcome-section p { color:#475569; font-size:15px; }
+.suggestion-card { background:#fff; border:1px solid #DCE3EE; border-radius:12px; padding:18px 20px; min-height:94px; margin-bottom:8px; }
+.suggestion-card h4 { color:#2457C5; font-size:15px; margin:0 0 7px; padding:0; }
+.suggestion-card p { color:#475569; font-size:14px; margin:0; }
+[data-testid="stChatMessage"] { background:#fff; border:1px solid #E0E6EF; border-radius:14px; padding:16px; }
+[data-testid="stChatInput"] { border-radius:12px; }

@@ -19,6 +19,7 @@ st.html(css_path)
 
 # Sayfa başlığı
 
+st.html('<div class="page-kicker">ANALİTİK / DEĞERLENDİRME</div>')
 st.title("Performans Değerlendirmesi")
 
 st.caption(
@@ -50,7 +51,7 @@ def format_percentage(value):
     if value is None:
         return "—"
 
-    return f"%{value:.2f}"
+    return f"%{value:.2f}".replace(".", ",")
 
 
 def format_time(value):
@@ -58,7 +59,7 @@ def format_time(value):
     if value is None:
         return "—"
 
-    return f"{value:.3f} sn"
+    return f"{value:.3f} sn".replace(".", ",")
 
 
 # Açıklama alanı
@@ -134,7 +135,7 @@ st.subheader("Performans Metrikleri")
 col1, col2, col3 = st.columns(3)
 
 col1.metric(
-    "Intent Tespit Doğruluğu",
+    "Niyet Doğruluğu (Manuel)",
     format_percentage(metrics["intent_accuracy"])
 )
 
@@ -162,9 +163,41 @@ col5.metric(
 )
 
 col6.metric(
-    "Hatalı Sipariş Oranı",
+    "Sipariş Doğrulama Hata Oranı",
     format_percentage(metrics["order_error_rate"])
 )
+
+intent_count = sum(
+    row.get("intent_correct") is not None
+    for row in results
+)
+
+st.caption(
+    f"Niyet doğruluğu: {intent_count} değerlendirilebilir "
+    "senaryo üzerinden manuel inceleme. "
+    "Sipariş hata oranı, beklenen doğrulama aracının "
+    "atlanmasını ve işlem hatalarını da kapsar."
+)
+
+if results:
+
+    successful = sum(
+        row.get("task_success") is True
+        for row in results
+    )
+
+    failed = sum(
+        row.get("task_success") is False
+        for row in results
+    )
+
+    st.markdown(
+        f"**Görev sonuçları:** "
+        f"{successful} başarılı · {failed} başarısız"
+    )
+
+    if successful + failed:
+        st.progress(successful / (successful + failed))
 
 
 st.divider()
@@ -241,7 +274,9 @@ st.bar_chart(
     category_counts,
     x="Kategori",
     y="Test Sayısı",
-    horizontal=True
+    horizontal=True,
+    color="#2457C5",
+    height=max(280, len(category_counts) * 38)
 )
 
 
@@ -266,13 +301,13 @@ else:
 
     results_df = results_df.rename(columns={
         "scenario_id": "Test ID",
-        "intent_correct": "Intent Doğru",
+        "intent_correct": "Niyet (Manuel)",
         "parameters_correct": "Parametreler Doğru",
         "tool_correct": "MCP Aracı Doğru",
         "task_success": "Görev Başarılı",
         "response_time": "Cevap Süresi",
         "is_order_test": "Sipariş Testi",
-        "order_error": "Sipariş Hatası"
+        "order_error": "Sipariş Doğrulama Hatası"
     })
 
     st.dataframe(
