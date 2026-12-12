@@ -56,6 +56,60 @@ Sunucu stdio transport kullanmaktadır.
 .\.venv\Scripts\python.exe -m pytest -v
 ```
 
+## AI Agent ve NLP
+
+- Google Gemini LLM entegrasyonu
+- Dinamik MCP araç keşfi ve araç seçimi
+- Çok adımlı görev gerçekleştirme
+- Konuşma hafızası ve bağlam yönetimi
+- Parametre doğrulama ve hata yönetimi
+- Sipariş planlama ve kullanıcı onayı
+- Tekrarlanan siparişlerin engellenmesi
+
+## AI Agent Kurulumu
+
+.env.example dosyasından .env dosyası oluşturulur.
+Gemini API anahtarı .env dosyasına eklenir.
+
+## AI Agent Başlatma
+
+```cmd
+python -m agent.agent
+```
+
+MCP Server, agent tarafından otomatik başlatılır.
+
+## Örnek Kullanıcı İstekleri
+
+- Depomuzda kaç adet laptop var?
+- Kritik stoktaki ürünleri listele.
+- Bu ürünün tedarikçileri kimler?
+- 2 adet laptop sipariş etmek istiyorum.
+  Bütçem 50000 TL, teslimat en fazla 5 gün.
+- ONAYLA
+- IPTAL
+
+## Arayüz Entegrasyonu
+
+```python
+import asyncio
+from agent.agent import run_agent
+from agent.state import AgentState
+
+state = AgentState()
+response = asyncio.run(run_agent("Laptop stok durumu nedir?", state))
+print(response)
+```
+
+Konuşma hafızasının korunması için her kullanıcı
+oturumunda aynı AgentState nesnesi kullanılmalıdır.
+
+## Test Sonuçları
+
+- Backend ve MCP testleri: 12 başarılı
+- AI Agent testleri: 8 başarılı
+- Toplam: 20 başarılı test
+
 ## Ekip Görevleri
 
 - Bensu: Backend, SQLite ve MCP Server
