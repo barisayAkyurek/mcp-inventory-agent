@@ -1,0 +1,35 @@
+.evaluation-intro {
+    background-color: #FFFFFF;
+    border: 1px solid #DCE3EC;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.evaluation-intro h3 {
+    color: #1E293B;
+    font-size: 19px;
+    margin-top: 0;
+}
+
+.evaluation-intro p {
+    color: #64748B;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+[data-testid="stMetric"] {
+    background-color: #FFFFFF;
+    border: 1px solid #DCE3EC;
+    border-radius: 12px;
+    padding: 18px;
+    height: 100%;
+}
+
+[data-testid="stMetricLabel"] {
+    color: #64748B;
+}
+
+[data-testid="stMetricValue"] {
+    color: #0F172A;
+}

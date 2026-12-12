@@ -1,0 +1,50 @@
+/* Genel sayfa tasarımı */
+
+.stApp {
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.block-container {
+    max-width: 1200px;
+    padding-top: 3.5rem;
+    padding-bottom: 2rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+}
+
+/* Başlıklar */
+
+h1, h2, h3, h4 {
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+h1 {
+    font-size: 28px !important;
+}
+
+/* Ayırıcı çizgiler */
+
+hr {
+    margin-top: 12px !important;
+    margin-bottom: 12px !important;
+}
+
+/* Butonlar */
+
+.stButton > button {
+    border-radius: 8px;
+    min-height: 40px;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+/* Klavye erişilebilirliği */
+
+button:focus-visible,
+textarea:focus-visible,
+input:focus-visible,
+a:focus-visible {
+    outline: 2px solid #2563EB;
+    outline-offset: 2px;
+}
